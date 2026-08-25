@@ -1,0 +1,2223 @@
+============================================================
+MYNTRA PULSE
+AI-POWERED WISHLIST DISCOVERY ENGINE
+MASTER PROBLEM STATEMENT
+============================================================
+
+DOCUMENT PURPOSE
+
+This document is the single source of truth for building the
+AI Discovery Engine for the Product Management Growth
+Graduation Project.
+
+The application must be built as a real, functional,
+AI-powered, publicly deployable product.
+
+The goal is to achieve an 80%+ quality evaluation by
+demonstrating strong:
+
+- Product thinking
+- Growth thinking
+- User research thinking
+- AI product thinking
+- Evidence-based discovery
+- Opportunity prioritisation
+- Technical execution
+- Explainability
+- Deployment quality
+
+The product must NOT be a static dashboard, fake AI interface,
+simple sentiment analyser, or hardcoded report.
+
+============================================================
+1. PRODUCT CONTEXT
+============================================================
+
+CHOSEN PRODUCT:
+
+Myntra
+
+ROLE:
+
+Growth Product Manager
+
+BUSINESS OBJECTIVE:
+
+Increase the percentage of users who purchase at least one
+item from their wishlist within 30 days of adding it.
+
+IMPORTANT ASSIGNMENT CONSTRAINT:
+
+The underlying user problem is intentionally NOT provided.
+
+The Product Manager is expected to discover the underlying
+problem through research.
+
+Therefore:
+
+DO NOT assume the problem.
+
+DO NOT select the solution before research.
+
+DO NOT build the Discovery Engine around a predetermined
+problem.
+
+The engine must investigate the evidence and allow the
+strongest patterns to emerge.
+
+============================================================
+2. CORE BUSINESS METRIC
+============================================================
+
+PRIMARY BUSINESS METRIC:
+
+30-Day Wishlist-to-Purchase Conversion
+
+Definition:
+
+The percentage of users who purchase at least one item from
+their wishlist within 30 days of adding a wishlist item.
+
+Conceptual formula:
+
+Users who purchase >= 1 wishlisted item within 30 days
+-------------------------------------------------------
+Users who added >= 1 item to wishlist
+
+This metric is the business outcome that the entire discovery
+process must eventually connect to.
+
+The Discovery Engine itself does NOT need to calculate the
+actual Myntra company-level conversion rate because internal
+Myntra data is unavailable.
+
+Instead, the engine must identify user behaviours and
+opportunities that could potentially influence this metric.
+
+Never fabricate Myntra's actual conversion rate.
+
+Never fabricate purchase uplift.
+
+Never fabricate revenue impact.
+
+Never claim that an opportunity will increase conversion
+without an experiment or valid quantitative evidence.
+
+============================================================
+3. PRODUCT NAME
+============================================================
+
+Working product name:
+
+MYNTRA PULSE
+
+Product descriptor:
+
+AI-Powered Wishlist Discovery Engine
+
+Alternative internal descriptor:
+
+Discovery Copilot
+
+Positioning:
+
+"Turn public fashion-shopping conversations into
+evidence-backed growth opportunities."
+
+The product is a research and discovery system for a Growth
+Product Manager.
+
+It is NOT the final consumer-facing Myntra feature.
+
+============================================================
+4. PRIMARY PRODUCT JOB
+============================================================
+
+The Discovery Engine must help a Product Manager answer:
+
+"Why do users who have expressed interest in fashion products
+by saving or wishlisting them fail to purchase those products
+within 30 days?"
+
+The engine should investigate:
+
+1. Why users wishlist products
+2. What wishlist behaviour actually represents
+3. What users do after wishlisting
+4. What prevents or delays purchase
+5. What uncertainties remain
+6. How users compare shortlisted products
+7. What information users seek outside Myntra
+8. What workarounds users use
+9. Which users experience which barriers
+10. Which patterns recur across sources
+11. Which opportunities appear most promising
+12. Which opportunities should be validated through primary
+    user research
+
+============================================================
+5. CORE PRODUCT PRINCIPLE
+============================================================
+
+The engine must follow:
+
+EVIDENCE
+    ↓
+BEHAVIOUR
+    ↓
+PATTERN
+    ↓
+BARRIER / UNMET NEED
+    ↓
+SEGMENT
+    ↓
+OPPORTUNITY
+    ↓
+METRIC CONNECTION
+    ↓
+PRIORITISATION
+    ↓
+PRIMARY RESEARCH
+
+The engine must NOT follow:
+
+ASSUMED PROBLEM
+    ↓
+ASSUMED SOLUTION
+    ↓
+FAKE AI EVIDENCE
+
+This distinction is critical.
+
+============================================================
+6. WHAT THE ENGINE IS NOT
+============================================================
+
+The following are NOT sufficient:
+
+- Generic chatbot
+- ChatGPT wrapper
+- Sentiment analysis dashboard
+- Positive/negative review classifier
+- Word cloud
+- Simple keyword counter
+- Static analytics dashboard
+- Figma prototype
+- Fake AI loading animation
+- Hardcoded insight cards
+- Hardcoded opportunity scores
+- Hardcoded percentages
+- Fake user quotes
+- Fake research findings
+- Fake source links
+- Predetermined problem disguised as discovery
+- Predetermined solution disguised as AI output
+
+The engine must perform actual analysis.
+
+============================================================
+7. DATA SOURCES
+============================================================
+
+The assignment suggests multiple public sources.
+
+The system should be designed to support:
+
+1. Google Play Store reviews
+2. Apple App Store reviews
+3. Reddit discussions
+4. Fashion communities
+5. Shopping communities
+6. Social media conversations
+7. YouTube comments
+8. Product reviews
+9. Product Q&A
+10. Other publicly available fashion-shopping conversations
+
+IMPORTANT:
+
+Using every source is NOT mandatory.
+
+Do not prioritize source count over data quality.
+
+A smaller, high-quality, diverse dataset is better than a
+large weak dataset.
+
+Recommended initial source priority:
+
+TIER 1 — CORE
+
+- Google Play Store
+- Apple App Store
+- Reddit
+
+TIER 2 — HIGH VALUE
+
+- Fashion/shopping communities
+
+TIER 3 — OPTIONAL ENRICHMENT
+
+- YouTube comments
+- Product reviews/Q&A
+- Social media
+- Other public forums
+
+The architecture must remain extensible so additional sources
+can be added later.
+
+The application should display exactly which sources are
+actually included in the current dataset.
+
+Do not claim a source was analyzed if it was not actually
+analyzed.
+
+============================================================
+8. DATA QUALITY OVER DATA VOLUME
+============================================================
+
+Do NOT optimize for impressive numbers.
+
+For example:
+
+DO NOT display:
+
+"58,022 reviews analyzed"
+
+unless exactly 58,022 valid records were actually processed.
+
+A real dataset containing 1,500 useful conversations is
+stronger than a fabricated dataset containing 50,000 records.
+
+All displayed metrics must come from actual stored data.
+
+The system must distinguish:
+
+- Records collected
+- Records processed
+- Records rejected
+- Relevant records
+- Records used for analysis
+
+============================================================
+9. DATA INGESTION
+============================================================
+
+The engine should support two modes.
+
+MODE A:
+
+Preloaded research dataset.
+
+MODE B:
+
+CSV upload for evaluator testing.
+
+Minimum CSV schema:
+
+source
+source_url
+source_date
+text
+
+Optional:
+
+source_id
+language
+rating
+category
+metadata
+
+The application should validate:
+
+- file type
+- required columns
+- empty text
+- duplicate records
+- invalid dates
+- malformed URLs
+- unsupported encoding
+- excessive file size
+- missing source information
+
+The application should provide understandable errors.
+
+============================================================
+10. DATA PREPROCESSING
+============================================================
+
+Before AI analysis, the system should:
+
+1. Preserve original text
+2. Normalize whitespace
+3. Remove empty records
+4. Detect duplicates
+5. Detect obvious spam/noise
+6. Detect language
+7. Identify relevance
+8. Preserve source information
+9. Record processing status
+
+Maintain a distinction between:
+
+RAW EVIDENCE
+
+and
+
+PROCESSED EVIDENCE
+
+Never overwrite original evidence with AI-generated text.
+
+============================================================
+11. RELEVANCE CLASSIFICATION
+============================================================
+
+Every record should receive:
+
+- relevance label
+- relevance confidence
+- relevance reason
+
+Suggested labels:
+
+RELEVANT
+PARTIALLY RELEVANT
+IRRELEVANT
+UNCLEAR
+
+Relevant content should relate to one or more of:
+
+- fashion shopping
+- product consideration
+- wishlist/save behaviour
+- purchase behaviour
+- purchase delay
+- product comparison
+- uncertainty
+- reviews
+- fit/size
+- styling
+- product research
+- shopping alternatives
+- decision making
+
+Keyword matching alone is insufficient.
+
+============================================================
+12. AI DISCOVERY PIPELINE
+============================================================
+
+The core pipeline should be:
+
+01. DATA SOURCES
+
+        ↓
+
+02. DATA INGESTION
+
+        ↓
+
+03. DATA CLEANING
+
+        ↓
+
+04. RELEVANCE CLASSIFICATION
+
+        ↓
+
+05. BEHAVIOUR EXTRACTION
+
+        ↓
+
+06. WISHLIST INTENT ANALYSIS
+
+        ↓
+
+07. PURCHASE JOURNEY ANALYSIS
+
+        ↓
+
+08. BARRIER + UNCERTAINTY EXTRACTION
+
+        ↓
+
+09. WORKAROUND + EXTERNAL RESEARCH ANALYSIS
+
+        ↓
+
+10. SEGMENT SIGNAL DETECTION
+
+        ↓
+
+11. SEMANTIC THEME CLUSTERING
+
+        ↓
+
+12. OPPORTUNITY GENERATION
+
+        ↓
+
+13. OPPORTUNITY QUANTIFICATION
+
+        ↓
+
+14. OPPORTUNITY SCORING
+
+        ↓
+
+15. EVIDENCE RETRIEVAL
+
+        ↓
+
+16. CONFIDENCE ASSESSMENT
+
+        ↓
+
+17. RESEARCH PRIORITISATION
+
+============================================================
+13. BEHAVIOUR DISCOVERY
+============================================================
+
+The engine must identify what users actually DO.
+
+Possible behaviours:
+
+- browse
+- discover
+- save
+- wishlist
+- revisit
+- compare
+- search elsewhere
+- read reviews
+- check customer photos
+- check size information
+- seek social validation
+- ask others
+- postpone
+- abandon
+- purchase
+- purchase alternative
+- wait for occasion
+- wait for information
+- remove from wishlist
+- continue evaluating
+
+These are analytical categories only.
+
+The system must allow new behaviours to emerge.
+
+Prioritize behaviour over sentiment.
+
+Example:
+
+WEAK INSIGHT:
+
+"Users are unhappy with the product."
+
+STRONGER INSIGHT:
+
+"Users saved the product but continued searching for
+alternatives before deciding whether to purchase."
+
+============================================================
+14. WISHLIST INTENT ANALYSIS
+============================================================
+
+Investigate what adding a product to wishlist represents.
+
+Potential categories:
+
+- Active purchase intent
+- Active consideration
+- Shortlisting
+- Comparison
+- Future purchase
+- Bookmarking
+- Inspiration
+- Uncertain intent
+- Unclear
+
+These are not assumed findings.
+
+The data must determine which behaviours are actually observed.
+
+For each category show:
+
+- evidence count
+- percentage where valid
+- supporting evidence
+- source diversity
+- confidence
+- limitations
+
+Never claim:
+
+"40% of Myntra users wishlist for bookmarking"
+
+unless representative population-level data exists.
+
+Instead:
+
+"X of Y relevant analyzed conversations showed
+bookmarking-like behaviour."
+
+============================================================
+15. PURCHASE JOURNEY ANALYSIS
+============================================================
+
+Classify relevant evidence into stages:
+
+1. Discovery
+2. Product consideration
+3. Wishlist / Save
+4. Post-wishlist evaluation
+5. Comparison
+6. Purchase decision
+7. Cart
+8. Checkout
+9. Purchase
+10. Postponement
+11. Abandonment
+
+The engine must support:
+
+UNKNOWN / UNCLEAR
+
+when evidence is insufficient.
+
+The purpose is to locate where the strongest friction appears
+after wishlist creation.
+
+============================================================
+16. PURCHASE BARRIER DISCOVERY
+============================================================
+
+The engine should discover what prevents or delays purchase.
+
+Potential analytical categories:
+
+- Fit uncertainty
+- Size uncertainty
+- Quality uncertainty
+- Product expectation uncertainty
+- Price/value uncertainty
+- Reviews/social proof
+- Styling uncertainty
+- Occasion/timing
+- Product comparison
+- Availability
+- Trust
+- Decision overload
+- Information gaps
+- Alternative products
+- Delivery considerations
+- Other
+
+IMPORTANT:
+
+These categories must NOT be treated as predetermined
+problems.
+
+The engine must support emerging categories.
+
+Each barrier should contain:
+
+- category
+- description
+- evidence count
+- affected journey stage
+- affected segments
+- source diversity
+- confidence
+- supporting evidence
+
+============================================================
+17. UNCERTAINTY ANALYSIS
+============================================================
+
+Identify questions users still need answered before purchase.
+
+Potential examples:
+
+- Will this fit?
+- Will this look like the photos?
+- Is the quality good?
+- Is it worth the price?
+- Is there a better option?
+- Can the reviews be trusted?
+- Which size should I choose?
+- Is this appropriate for my occasion?
+
+The system must not assume these are dominant.
+
+It must identify actual recurring uncertainties from evidence.
+
+============================================================
+18. COMPARISON BEHAVIOUR
+============================================================
+
+Investigate:
+
+- comparison between wishlisted products
+- comparison between brands
+- comparison across platforms
+- comparison by price
+- comparison by reviews
+- comparison by styling
+- comparison by quality
+- comparison by fit
+- comparison by alternatives
+
+Identify:
+
+WHAT is being compared?
+
+WHY is it being compared?
+
+WHAT prevents a decision?
+
+WHAT happens after comparison?
+
+============================================================
+19. EXTERNAL RESEARCH
+============================================================
+
+Identify when users leave the platform to seek information.
+
+Possible external sources:
+
+- Google
+- Reddit
+- YouTube
+- Instagram
+- other shopping platforms
+- fashion communities
+- influencers
+- friends/family
+- review platforms
+
+For each pattern identify:
+
+- external source
+- information sought
+- reason for external search
+- whether user returns
+- whether user buys alternative
+- whether user postpones
+- whether user abandons
+
+============================================================
+20. WORKAROUND DISCOVERY
+============================================================
+
+Identify how users currently solve their uncertainty.
+
+Examples:
+
+- manually compare products
+- check Reddit
+- watch YouTube reviews
+- inspect customer images
+- read reviews
+- ask friends
+- search Google
+- compare other websites
+- create personal shortlists
+- wait and revisit later
+
+Workarounds are valuable because they can reveal unmet needs.
+
+============================================================
+21. USER SEGMENT DISCOVERY
+============================================================
+
+Identify behavioural segments where evidence supports them.
+
+Potential examples:
+
+- frequent shoppers
+- occasional shoppers
+- high-wishlist users
+- comparison-heavy shoppers
+- occasion-driven shoppers
+- category-specific shoppers
+- new online fashion shoppers
+- experienced shoppers
+- high-uncertainty shoppers
+- external-research-heavy shoppers
+
+Do not invent demographic segments.
+
+Do not infer:
+
+- age
+- income
+- gender
+- generation
+- occupation
+
+without valid evidence.
+
+For each segment:
+
+- segment definition
+- behavioural signature
+- barriers
+- evidence count
+- supporting evidence
+- confidence
+- limitations
+
+If evidence is insufficient:
+
+"Insufficient evidence for reliable segmentation."
+
+============================================================
+22. SEMANTIC THEME DISCOVERY
+============================================================
+
+Group semantically similar observations.
+
+Example:
+
+"Not sure if M will fit."
+
+"Different brands have different sizing."
+
+"The size chart is not enough."
+
+"Afraid of ordering the wrong size."
+
+Potential theme:
+
+FIT / SIZE CONFIDENCE
+
+But the system must derive themes from data.
+
+Do not rely only on keyword frequency.
+
+Each theme should contain:
+
+- theme ID
+- theme name
+- description
+- behaviours
+- barriers
+- evidence count
+- source count
+- affected segments
+- confidence
+- evidence IDs
+
+============================================================
+23. OPPORTUNITY DISCOVERY
+============================================================
+
+Convert recurring evidence into product opportunity areas.
+
+Required structure:
+
+OBSERVED BEHAVIOUR
+        ↓
+BARRIER
+        ↓
+UNMET NEED
+        ↓
+OPPORTUNITY
+        ↓
+BUSINESS METRIC CONNECTION
+
+Example only:
+
+Observed Behaviour:
+
+Users repeatedly compare several saved products.
+
+Barrier:
+
+Users appear uncertain when choosing among shortlisted
+products.
+
+Unmet Need:
+
+Users may need better decision confidence.
+
+Opportunity:
+
+Investigate mechanisms that could help users make more
+confident decisions during wishlist consideration.
+
+Metric Connection:
+
+Potentially improve progression from wishlist consideration
+toward purchase.
+
+IMPORTANT:
+
+Do not immediately generate a final feature.
+
+Opportunity is NOT Solution.
+
+============================================================
+24. OPPORTUNITY LANDSCAPE
+============================================================
+
+The application must provide a ranked Opportunity Landscape.
+
+Each opportunity card/table row should show:
+
+- Rank
+- Opportunity
+- Evidence count
+- Frequency
+- Evidence strength
+- Metric proximity
+- User impact
+- Feasibility
+- Final score
+- Confidence
+
+The evaluator should be able to compare multiple
+opportunities before selecting one for primary research.
+
+This is important for demonstrating Product Management
+decision-making rather than jumping to the first idea.
+
+============================================================
+25. OPPORTUNITY QUANTIFICATION
+============================================================
+
+Quantify only where data supports it.
+
+Possible measures:
+
+- evidence count
+- percentage of relevant records
+- source count
+- source diversity
+- independent conversation count
+- affected segment count
+- affected journey stage count
+
+Every percentage must show its denominator.
+
+Example:
+
+"42 / 600 relevant conversations"
+
+is valid.
+
+"42% of Myntra users"
+
+is invalid unless actual population-level data exists.
+
+Public conversation data should be considered directional
+research evidence.
+
+============================================================
+26. OPPORTUNITY SCORING
+============================================================
+
+Use a transparent scoring model.
+
+Initial weights:
+
+Evidence Strength = 25%
+Frequency = 20%
+Metric Proximity = 25%
+User Impact = 15%
+Feasibility = 15%
+
+Total = 100%
+
+The score must be calculated by deterministic code.
+
+Do NOT ask the LLM to simply output:
+
+"Opportunity score = 92."
+
+Instead:
+
+1. Generate individual dimensions.
+2. Validate them.
+3. Apply weights in backend code.
+4. Calculate final score.
+5. Store score components.
+6. Explain the calculation.
+
+Each opportunity must display:
+
+Evidence Strength:
+X / 100
+
+Frequency:
+X / 100
+
+Metric Proximity:
+X / 100
+
+User Impact:
+X / 100
+
+Feasibility:
+X / 100
+
+Final Opportunity Score:
+X / 100
+
+And:
+
+"Why this score?"
+
+============================================================
+27. EVIDENCE STRENGTH
+============================================================
+
+Evidence strength should consider:
+
+- evidence volume
+- consistency
+- source diversity
+- independence
+- clarity of behaviour
+- directness of evidence
+- inference required
+
+Possible levels:
+
+HIGH
+MEDIUM
+LOW
+INSUFFICIENT
+
+Frequency alone must not determine evidence strength.
+
+============================================================
+28. METRIC PROXIMITY
+============================================================
+
+Each opportunity must explain how directly it connects to:
+
+30-Day Wishlist-to-Purchase Conversion.
+
+Possible classifications:
+
+DIRECT
+
+STRONG INDIRECT
+
+MODERATE INDIRECT
+
+WEAK
+
+UNKNOWN
+
+Example:
+
+An opportunity affecting the decision stage immediately after
+wishlist creation may have stronger metric proximity than a
+general browsing opportunity.
+
+The exact classification must be explainable.
+
+============================================================
+29. CONFIDENCE
+============================================================
+
+Every important AI insight must include:
+
+- confidence
+- confidence rationale
+- evidence count
+- source diversity
+- limitations
+
+Levels:
+
+HIGH
+MEDIUM
+LOW
+INSUFFICIENT EVIDENCE
+
+Confidence should consider the quality and consistency of
+evidence, not simply frequency.
+
+============================================================
+30. EVIDENCE TRACEABILITY
+============================================================
+
+This is a critical feature.
+
+Every important insight must be traceable to actual source
+evidence.
+
+The evaluator should be able to go:
+
+OPPORTUNITY
+    ↓
+THEME
+    ↓
+BEHAVIOUR
+    ↓
+EVIDENCE
+    ↓
+ORIGINAL SOURCE
+
+For each evidence item show:
+
+- source
+- source URL
+- date if available
+- original text or permitted excerpt
+- evidence span
+- extracted behaviour
+- extracted barrier
+- related theme
+- related opportunity
+- confidence
+
+Never fabricate supporting evidence.
+
+If evidence is insufficient:
+
+DISPLAY:
+
+"Insufficient evidence."
+
+============================================================
+31. AI EXPLAINABILITY
+============================================================
+
+The engine should explain:
+
+WHY an insight was generated.
+
+For example:
+
+WHY THIS OPPORTUNITY?
+
+- X relevant conversations
+- X independent source types
+- recurring behaviour detected
+- barrier consistently observed
+- strong connection to post-wishlist journey
+- evidence confidence: Medium
+
+This makes the AI auditable.
+
+============================================================
+32. DISCOVERY COPILOT
+============================================================
+
+The application should include an interactive Discovery Copilot.
+
+Purpose:
+
+Allow the PM/evaluator to ask behavioural research questions
+about the analyzed dataset.
+
+Example questions:
+
+"Why do users save products but postpone purchase?"
+
+"What does wishlist behaviour appear to represent?"
+
+"What are the most common post-wishlist behaviours?"
+
+"What barriers appear after users wishlist a product?"
+
+"What uncertainties remain before purchase?"
+
+"How do users compare shortlisted products?"
+
+"What information do users seek outside Myntra?"
+
+"Which user segments appear most affected by the strongest
+barrier?"
+
+"Which opportunities have the strongest metric linkage?"
+
+"What evidence supports this opportunity?"
+
+"What should we validate in primary research?"
+
+The Copilot must answer using the analyzed dataset.
+
+It must NOT invent information outside the evidence.
+
+Every important answer should provide:
+
+- answer
+- evidence count
+- source references
+- confidence
+- limitations
+
+============================================================
+33. DEEP DISCOVERY ANALYTICS
+============================================================
+
+The application should contain a Deep Analytics view.
+
+Recommended sections:
+
+TOP METRICS
+
+- Total conversations
+- Relevant conversations
+- Sources analyzed
+- Behaviour patterns
+- Themes
+- Opportunities
+
+ANALYTICS SECTIONS
+
+1. Wishlist Intent
+2. Post-Wishlist Behaviour
+3. Purchase Barriers
+4. Uncertainty
+5. External Research
+6. Workarounds
+7. User Segments
+8. Discovery Themes
+9. Opportunity Landscape
+
+Charts should only represent actual data.
+
+Avoid decorative charts.
+
+============================================================
+34. RESEARCH EVIDENCE EXPLORER
+============================================================
+
+Create an Evidence Explorer.
+
+The user should be able to filter evidence by:
+
+- source
+- theme
+- behaviour
+- barrier
+- intent
+- segment
+- opportunity
+- confidence
+
+The evaluator should be able to inspect the underlying
+conversations that generated an insight.
+
+This is a key differentiator from a normal AI dashboard.
+
+============================================================
+35. RESEARCH PRIORITIES
+============================================================
+
+The engine must produce a final:
+
+"Research Priorities"
+
+section.
+
+For each priority show:
+
+- opportunity
+- affected segment
+- observed behaviour
+- barrier
+- evidence
+- confidence
+- metric connection
+- unresolved questions
+- suggested interview focus
+
+The engine should answer:
+
+"What should the Product Manager validate next?"
+
+The engine must NOT say:
+
+"This is the final validated problem."
+
+Validation happens later through 5–6 real user interviews.
+
+============================================================
+36. FINDING VS HYPOTHESIS VS OPPORTUNITY
+============================================================
+
+The UI must distinguish:
+
+OBSERVED FINDING
+
+Directly supported by evidence.
+
+AI INTERPRETATION
+
+AI-generated interpretation of evidence.
+
+HYPOTHESIS
+
+Plausible explanation requiring validation.
+
+OPPORTUNITY
+
+Potential area worth investigating.
+
+RESEARCH PRIORITY
+
+Opportunity recommended for primary research.
+
+FINAL SOLUTION
+
+NOT decided by this engine.
+
+============================================================
+37. DEMO DATA
+============================================================
+
+Synthetic/demo data may be used during development.
+
+Every synthetic record must contain:
+
+is_demo = true
+
+or equivalent.
+
+The UI must visibly label:
+
+"Demo / Synthetic Data"
+
+Synthetic data must NEVER be presented as:
+
+- real Myntra users
+- real Myntra research
+- real statistics
+- real interview findings
+- actual conversion data
+
+Final analysis should use real public evidence wherever
+possible.
+
+============================================================
+38. DATA LIMITATIONS
+============================================================
+
+The application must explicitly acknowledge limitations.
+
+Examples:
+
+- Public conversations are not representative of all Myntra
+  users.
+- Some sources may have demographic or platform bias.
+- Users who post publicly may differ from silent users.
+- Wishlist-specific conversations may be sparse.
+- Some insights may require primary research.
+- Source availability can affect frequency estimates.
+- AI classification can contain uncertainty.
+
+Do not hide these limitations.
+
+============================================================
+39. REQUIRED APPLICATION NAVIGATION
+============================================================
+
+Recommended navigation:
+
+1. Discovery Copilot
+2. Deep Analytics
+3. Opportunity Landscape
+4. Evidence Explorer
+5. Research Priorities
+6. System Workflow
+
+============================================================
+40. DISCOVERY COPILOT SCREEN
+============================================================
+
+Purpose:
+
+Ask questions about discovered user behaviour.
+
+UI should include:
+
+- question input
+- suggested questions
+- generate/analyze button
+- AI answer
+- evidence count
+- source references
+- confidence
+- limitations
+
+The UI must clearly communicate that answers are grounded
+in the current dataset.
+
+============================================================
+41. DEEP ANALYTICS SCREEN
+============================================================
+
+Top-level cards:
+
+- Conversations Analyzed
+- Relevant Conversations
+- Sources
+- Behaviour Patterns
+- Themes
+- Opportunities
+
+Then visual sections:
+
+Wishlist Intent
+
+Post-Wishlist Behaviour
+
+Purchase Barriers
+
+Uncertainty
+
+External Research
+
+Workarounds
+
+User Segments
+
+Discovery Themes
+
+Charts must be generated from actual stored data.
+
+============================================================
+42. OPPORTUNITY LANDSCAPE SCREEN
+============================================================
+
+Provide:
+
+- ranked opportunities
+- score
+- evidence count
+- metric proximity
+- confidence
+- affected segments
+
+Support sorting/filtering.
+
+Allow opening opportunity detail.
+
+============================================================
+43. OPPORTUNITY DETAIL SCREEN
+============================================================
+
+Each opportunity must contain:
+
+TITLE
+
+OBSERVED BEHAVIOUR
+
+BARRIER
+
+AFFECTED SEGMENT
+
+UNMET NEED
+
+EVIDENCE
+
+EVIDENCE COUNT
+
+SOURCE DIVERSITY
+
+METRIC CONNECTION
+
+SCORING BREAKDOWN
+
+CONFIDENCE
+
+LIMITATIONS
+
+OPEN QUESTIONS
+
+PRIMARY RESEARCH RECOMMENDATION
+
+Do not directly prescribe a final feature.
+
+============================================================
+44. SYSTEM WORKFLOW SCREEN
+============================================================
+
+Create a visual explanation of the AI pipeline.
+
+Recommended:
+
+01 DATA SOURCES
+
+Public fashion-shopping conversations.
+
+↓
+
+02 DATA COLLECTION
+
+Ingestion / upload / aggregation.
+
+↓
+
+03 DATA PROCESSING
+
+Cleaning / deduplication / relevance.
+
+↓
+
+04 BEHAVIOUR INTELLIGENCE
+
+Behaviour + wishlist intent + journey stage.
+
+↓
+
+05 PROBLEM INTELLIGENCE
+
+Barriers + uncertainty + workarounds.
+
+↓
+
+06 PATTERN DISCOVERY
+
+Themes + segment signals.
+
+↓
+
+07 OPPORTUNITY INTELLIGENCE
+
+Opportunity generation + metric linkage.
+
+↓
+
+08 PRIORITISATION
+
+Evidence + scoring + confidence.
+
+↓
+
+09 EVIDENCE LAYER
+
+Source-linked traceability.
+
+↓
+
+10 RESEARCH PRIORITIES
+
+What should be validated with users?
+
+The workflow page should accurately reflect the actual
+implementation.
+
+Do not show technologies that are not actually implemented.
+
+============================================================
+45. TECHNICAL STACK
+============================================================
+
+Development environment:
+
+Antigravity
+
+Frontend:
+
+Next.js
+React
+TypeScript
+
+Styling:
+
+Tailwind CSS or equivalent
+
+Backend:
+
+Python
+FastAPI
+
+Database:
+
+PostgreSQL-compatible database
+
+AI:
+
+Gemini / OpenAI / another approved LLM provider
+
+The AI provider must be abstracted behind a backend service
+layer.
+
+Deployment:
+
+Frontend → Vercel
+
+Backend → Railway
+
+Database → PostgreSQL-compatible hosted database
+
+============================================================
+46. SECURITY
+============================================================
+
+AI API keys must remain server-side.
+
+Never expose API keys to the frontend.
+
+Use environment variables.
+
+Validate uploaded files.
+
+Validate request payloads.
+
+Handle rate limits.
+
+Handle AI failures.
+
+Do not expose private information.
+
+Use only publicly available or properly obtained research data.
+
+============================================================
+47. AI ARCHITECTURE
+============================================================
+
+Recommended modular services:
+
+1. RelevanceClassifier
+2. BehaviourExtractor
+3. IntentClassifier
+4. JourneyStageClassifier
+5. BarrierExtractor
+6. UncertaintyExtractor
+7. WorkaroundExtractor
+8. ExternalResearchExtractor
+9. SegmentSignalExtractor
+10. ThemeClusterer
+11. OpportunityGenerator
+12. OpportunityScorer
+13. EvidenceRetriever
+14. ConfidenceEvaluator
+
+Each service should have clear inputs and outputs.
+
+Use structured JSON/schema-based AI outputs wherever possible.
+
+============================================================
+48. HALLUCINATION PREVENTION
+============================================================
+
+The system must never:
+
+- invent user comments
+- invent quotes
+- invent statistics
+- invent source URLs
+- invent source dates
+- invent interviews
+- invent conversion rates
+- invent revenue impact
+- invent A/B test results
+- invent opportunity evidence
+
+The AI must be allowed to return:
+
+"Insufficient evidence."
+
+This is preferable to hallucination.
+
+============================================================
+49. AI PROVIDER FAILURE
+============================================================
+
+The application must gracefully handle:
+
+- invalid model
+- model unavailable
+- API timeout
+- rate limit
+- malformed response
+- authentication error
+- provider error
+
+Never silently replace an AI failure with fabricated output.
+
+Display a meaningful error.
+
+Allow retry where appropriate.
+
+============================================================
+50. CURRENT MODEL CONFIGURATION
+============================================================
+
+The AI model must NOT be hardcoded into the frontend.
+
+Use environment configuration.
+
+Example:
+
+AI_PROVIDER=...
+AI_MODEL=...
+AI_API_KEY=...
+
+The application must make it easy to change the model without
+rewriting the application.
+
+The selected model must be currently supported by the chosen
+provider.
+
+============================================================
+51. API REQUIREMENTS
+============================================================
+
+Recommended endpoints:
+
+POST /datasets/upload
+
+GET /datasets
+
+GET /datasets/{dataset_id}
+
+POST /datasets/{dataset_id}/analyze
+
+GET /analysis/{dataset_id}/status
+
+GET /insights/behaviours
+
+GET /insights/intent
+
+GET /insights/barriers
+
+GET /insights/uncertainty
+
+GET /insights/workarounds
+
+GET /insights/external-research
+
+GET /insights/segments
+
+GET /insights/themes
+
+GET /opportunities
+
+GET /opportunities/{opportunity_id}
+
+GET /opportunities/{opportunity_id}/evidence
+
+GET /research-priorities
+
+POST /copilot/query
+
+Exact endpoint design may be refined during implementation.
+
+============================================================
+52. ASYNCHRONOUS ANALYSIS
+============================================================
+
+Large dataset processing should not block the UI.
+
+Show:
+
+QUEUED
+
+PROCESSING
+
+COMPLETED
+
+FAILED
+
+The evaluator should see meaningful progress.
+
+Do not fake progress.
+
+Progress should reflect actual backend state where possible.
+
+============================================================
+53. TESTING
+============================================================
+
+Test:
+
+DATA
+
+- valid CSV
+- missing columns
+- empty rows
+- duplicates
+- malformed URLs
+- invalid dates
+- unsupported files
+
+RELEVANCE
+
+- relevant
+- irrelevant
+- ambiguous
+
+BEHAVIOUR
+
+- single behaviour
+- multiple behaviours
+- no behaviour
+
+INTENT
+
+- clear intent
+- ambiguous intent
+- unknown
+
+BARRIER
+
+- known category
+- emerging category
+- no barrier
+
+EVIDENCE
+
+- valid evidence
+- missing evidence
+- invalid source
+
+SCORING
+
+- complete inputs
+- missing inputs
+- insufficient evidence
+- boundary values
+
+AI
+
+- successful response
+- timeout
+- rate limit
+- invalid model
+- malformed JSON
+
+UI
+
+- loading
+- empty
+- success
+- error
+- partial data
+
+============================================================
+54. EVALUATOR TEST JOURNEY
+============================================================
+
+An evaluator should be able to:
+
+1. Open the deployed application.
+2. Understand the business objective.
+3. Understand what the Discovery Engine does.
+4. View the dataset.
+5. Run analysis.
+6. See actual AI processing.
+7. Explore behaviours.
+8. Explore wishlist intent.
+9. Explore barriers.
+10. Explore uncertainty.
+11. Explore segments.
+12. Explore themes.
+13. Explore opportunities.
+14. Compare opportunity scores.
+15. Open an opportunity.
+16. Inspect evidence.
+17. Open source links.
+18. Ask the Discovery Copilot a question.
+19. See grounded evidence in the answer.
+20. View research priorities.
+
+The experience should be understandable without developer
+assistance.
+
+============================================================
+55. EVALUATOR QUESTIONS THE PRODUCT MUST ANSWER
+============================================================
+
+The application should allow the evaluator to answer:
+
+1. What business metric are we trying to influence?
+
+2. What user behaviour is relevant to the metric?
+
+3. What data was analyzed?
+
+4. Where did the data come from?
+
+5. How was the data cleaned?
+
+6. How did AI analyze it?
+
+7. What behaviours were discovered?
+
+8. What does wishlist behaviour appear to represent?
+
+9. What barriers were discovered?
+
+10. What uncertainties exist?
+
+11. What workarounds do users use?
+
+12. What external research behaviour exists?
+
+13. Which segments appear affected?
+
+14. Which themes recur?
+
+15. Which opportunities were identified?
+
+16. Why were these opportunities prioritized?
+
+17. What evidence supports them?
+
+18. How strong is the evidence?
+
+19. How close is the opportunity to the business metric?
+
+20. What remains unknown?
+
+21. What should be validated through primary research?
+
+============================================================
+56. QUALITY BAR FOR 80%+
+============================================================
+
+The project should optimize for:
+
+EVIDENCE > ASSUMPTIONS
+
+REAL DATA > INVENTED NUMBERS
+
+BEHAVIOUR > SENTIMENT
+
+TRACEABILITY > AI MAGIC
+
+OPPORTUNITY PRIORITISATION > FIRST IDEA
+
+METRIC LINKAGE > GENERIC BUSINESS CLAIMS
+
+REAL AI FUNCTIONALITY > AI-LOOKING UI
+
+WORKING PRODUCT > CLICKABLE PROTOTYPE
+
+RESEARCH VALIDATION > PERSONAL OPINION
+
+CLEAR REASONING > DECORATIVE DESIGN
+
+============================================================
+57. IMPORTANT DIFFERENTIATOR
+============================================================
+
+The strongest differentiator should be:
+
+EVIDENCE TRACEABILITY.
+
+For every important opportunity, the evaluator should be able
+to understand:
+
+"What evidence caused the AI to identify this opportunity?"
+
+Therefore:
+
+Opportunity
+→ Theme
+→ Behaviour
+→ Evidence
+→ Source
+
+must be navigable.
+
+This is more valuable than simply displaying an AI-generated
+recommendation.
+
+============================================================
+58. SECOND IMPORTANT DIFFERENTIATOR
+============================================================
+
+The engine should compare opportunities instead of only
+listing them.
+
+The Product Manager should be able to see:
+
+Opportunity A
+vs
+Opportunity B
+vs
+Opportunity C
+
+based on:
+
+- evidence
+- frequency
+- metric proximity
+- user impact
+- feasibility
+- confidence
+
+This demonstrates actual Growth PM prioritisation.
+
+============================================================
+59. THIRD IMPORTANT DIFFERENTIATOR
+============================================================
+
+The Discovery Engine must identify:
+
+WHAT WE KNOW
+
+and
+
+WHAT WE DO NOT KNOW.
+
+For example:
+
+KNOWN:
+
+"Pattern appears in X relevant conversations."
+
+UNKNOWN:
+
+"Whether this pattern is sufficiently prevalent among
+Myntra's broader user base."
+
+NEXT:
+
+"Validate through 5–6 targeted user interviews."
+
+This demonstrates research maturity.
+
+============================================================
+60. PRIMARY RESEARCH HANDOFF
+============================================================
+
+The engine should recommend the strongest opportunity areas
+for 5–6 real user interviews.
+
+For each opportunity provide:
+
+- target segment
+- observed behaviour
+- suspected barrier
+- evidence
+- confidence
+- unanswered questions
+- interview focus
+
+The actual problem will be selected after primary research.
+
+============================================================
+61. FINAL PROJECT CONNECTION
+============================================================
+
+The complete graduation project should eventually follow:
+
+BUSINESS METRIC
+        ↓
+METRIC DECOMPOSITION
+        ↓
+AI DISCOVERY ENGINE
+        ↓
+OPPORTUNITY COMPARISON
+        ↓
+5–6 USER INTERVIEWS
+        ↓
+PROBLEM VALIDATION
+        ↓
+PROBLEM DEFINITION
+        ↓
+SOLUTION RATIONALE
+        ↓
+FUNCTIONAL MVP
+        ↓
+SUCCESS METRICS
+        ↓
+RISKS + MITIGATION
+        ↓
+10-SLIDE DECK
+
+The Discovery Engine is therefore an upstream decision-making
+system.
+
+It must not prematurely build the final consumer solution.
+
+============================================================
+62. DEFINITION OF DONE
+============================================================
+
+The Discovery Engine is complete only when:
+
+[ ] Real public data can be analyzed.
+
+[ ] Multiple source types are supported.
+
+[ ] CSV upload works.
+
+[ ] Data cleaning works.
+
+[ ] Relevance classification works.
+
+[ ] Behaviour extraction works.
+
+[ ] Wishlist intent analysis works.
+
+[ ] Purchase journey classification works.
+
+[ ] Barrier extraction works.
+
+[ ] Uncertainty extraction works.
+
+[ ] Workaround extraction works.
+
+[ ] External research extraction works.
+
+[ ] Segment signal detection works.
+
+[ ] Semantic theme clustering works.
+
+[ ] Opportunity generation works.
+
+[ ] Opportunity quantification works where evidence allows.
+
+[ ] Opportunity scoring works deterministically.
+
+[ ] Evidence is traceable.
+
+[ ] Source links are preserved.
+
+[ ] Confidence is displayed.
+
+[ ] Limitations are displayed.
+
+[ ] Findings and hypotheses are clearly separated.
+
+[ ] Discovery Copilot works using the dataset.
+
+[ ] Deep Analytics works from actual data.
+
+[ ] Opportunity Landscape works.
+
+[ ] Evidence Explorer works.
+
+[ ] Research Priorities work.
+
+[ ] AI API keys are secure.
+
+[ ] AI failures are handled.
+
+[ ] Invalid data is handled.
+
+[ ] The application is publicly deployed.
+
+[ ] The evaluator can test the core workflow.
+
+[ ] No fabricated findings are used.
+
+[ ] No fabricated statistics are used.
+
+[ ] No fabricated quotes are used.
+
+[ ] No predetermined user problem is hardcoded.
+
+[ ] No final solution is prematurely selected.
+
+============================================================
+63. FINAL PRODUCT PRINCIPLE
+============================================================
+
+Do not build:
+
+"An impressive AI dashboard."
+
+Build:
+
+"An AI-powered Product Discovery Engine that helps a Growth
+PM discover why wishlist interest does not consistently turn
+into purchase, using real public evidence, behavioural
+analysis, transparent opportunity prioritisation, and
+source-level traceability."
+
+The engine should make the following reasoning visible:
+
+PUBLIC EVIDENCE
+        ↓
+USER BEHAVIOUR
+        ↓
+PATTERN
+        ↓
+BARRIER
+        ↓
+UNMET NEED
+        ↓
+SEGMENT
+        ↓
+OPPORTUNITY
+        ↓
+METRIC CONNECTION
+        ↓
+EVIDENCE STRENGTH
+        ↓
+PRIORITISATION
+        ↓
+PRIMARY RESEARCH
+
+The underlying user problem remains UNKNOWN until evidence
+and primary research establish it.
+
+============================================================
+64. FINAL IMPLEMENTATION INSTRUCTION TO ANTIGRAVITY
+============================================================
+
+Read this entire problem statement before writing code.
+
+Do not assume the underlying user problem.
+
+Do not choose the final solution.
+
+Do not create fake data.
+
+Do not create fake statistics.
+
+Do not create fake user quotes.
+
+Do not hardcode insight values.
+
+Do not hardcode opportunity scores.
+
+Do not build only a visual prototype.
+
+Build an actual functional AI Discovery Engine.
+
+Before substantial implementation:
+
+1. Review the existing repository.
+2. Review architecture.md.
+3. Review implementation-plan.md.
+4. Review deployment-plan.md.
+5. Review edge-case.md.
+6. Review productResearchReport.md.
+7. Compare all existing documents against this
+   problemStatement.txt.
+8. Identify contradictions.
+9. Identify missing requirements.
+10. Update the architecture and implementation plan.
+11. Create the required backend/data/AI/UI structure.
+12. Then begin implementation incrementally.
+
+Do NOT delete useful existing work without reason.
+
+If an existing feature conflicts with this problem statement,
+modify it to align with this document.
+
+The final implementation must prioritize:
+
+1. Actual AI functionality
+2. Evidence traceability
+3. Behavioural discovery
+4. Opportunity prioritisation
+5. Metric linkage
+6. Research handoff
+7. Reliability
+8. Public deployment
+9. Professional UX
+
+Visual polish is important, but functional discovery quality
+is more important than decoration.
+
+============================================================
+END OF MASTER PROBLEM STATEMENT
+============================================================
